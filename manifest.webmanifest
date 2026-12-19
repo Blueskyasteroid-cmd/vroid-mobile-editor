@@ -1,0 +1,11 @@
+{
+  "name": "スマホVRoid工房",
+  "short_name": "VRoid工房",
+  "description": "スマホでVRMの表情・ポーズ・色をいじる",
+  "lang": "ja",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#171417",
+  "theme_color": "#171417",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
