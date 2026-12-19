@@ -52,6 +52,11 @@ main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 2
 #openBtn small{display:block;font-size:11px;font-weight:normal;opacity:.85;margin-top:2px}
 #sampleBtn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
   border-radius:var(--radius);padding:0 16px;font-size:13px;cursor:pointer}
+.launchRow{display:flex;gap:8px;margin-bottom:12px}
+.launchRow a{flex:1;text-align:center;text-decoration:none;background:var(--panel2);color:var(--ink);
+  border:1px solid var(--line);border-radius:var(--radius);padding:11px 4px;font-size:12px;line-height:1.35}
+.launchRow a b{display:block;font-size:13px}
+.launchRow a:active{background:var(--red2)}
 nav.tabs{display:flex;gap:8px;position:sticky;top:-12px;padding:12px 0 10px;background:var(--panel);z-index:2}
 nav.tabs button{flex:1;background:var(--panel2);color:var(--muted);border:1px solid var(--line);
   border-radius:999px;padding:11px 0;font-size:14px;cursor:pointer}
@@ -145,6 +150,11 @@ input[type=color]::-webkit-color-swatch{border:none;border-radius:9px}
   <div class="fileRow">
     <button id="openBtn" type="button">VRMファイルを開く<small>VRoidから書き出した .vrm（.glbも可）</small></button>
     <button id="sampleBtn" type="button">サンプルに<br>戻す</button>
+  </div>
+  <div class="launchRow">
+    <a id="vroidMobileLink" href="https://apps.apple.com/jp/app/id1469346321" target="_blank" rel="noopener"><b>VRoidモバイル</b>公式スマホアプリを開く</a>
+    <a href="https://vroid.com/studio" target="_blank" rel="noopener"><b>VRoid Studio</b>公式（PC・iPad）</a>
+    <a href="https://hub.vroid.com/" target="_blank" rel="noopener"><b>VRoid Hub</b>モデル投稿サイト</a>
   </div>
   <input type="file" id="fileInput" accept=".vrm,.glb,.vroid" hidden>
 
@@ -799,6 +809,10 @@ async function loadJson(file) {
   } catch { alert('編集データを読めませんでした。'); }
 }
 
+/* official app launcher: pick the store for this phone */
+if (/Android/i.test(navigator.userAgent)) {
+  $('vroidMobileLink').href = 'https://play.google.com/store/apps/details?id=net.pixiv.vroid.android';
+}
 /* ---------- events ---------- */
 document.querySelectorAll('nav.tabs button').forEach(b => {
   b.addEventListener('click', () => {
